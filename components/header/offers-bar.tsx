@@ -15,7 +15,7 @@ async function getOffers(locale:string): Promise<string[]> {
       tags: ['offers-bar'],
     });
 
-    if (response.success && response.data?.data) {
+    if (response.success && Array.isArray(response.data?.data)) {
       return response.data.data;
     }
     

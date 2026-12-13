@@ -90,6 +90,11 @@ export async function serverFetch(endpoint: string, options: ServerFetchOptions 
         const response = await fetchWithTimeout(url, fetchOptions, timeout);
         return await handleResponse(response);
     } catch (error: any) {
+        if (method === 'GET' && (error?.message === 'fetch failed' ||
+            error?.name === 'TimeoutError' || error?.name === 'AbortError')) {
+            console.warn(`[GET ${cleanEndpoint}] ${error.cause?.code ?? error.message}`);
+            return handleError(error);
+        }
         // Structured error logging
         const errorContext = {
             endpoint: cleanEndpoint,

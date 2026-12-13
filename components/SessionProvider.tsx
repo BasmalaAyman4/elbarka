@@ -25,10 +25,6 @@ const { session, loading } = useSession();
             // Clear token when user logs out or session expires
             api.clearToken();
             api.clearCache(); // Also clear cached data on logout
-
-            if (process.env.NODE_ENV === 'development') {
-                console.log('🔓 API token and cache cleared');
-            }
         }
     }, [session?.accessToken]);
 

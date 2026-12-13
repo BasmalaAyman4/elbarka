@@ -4,19 +4,54 @@ import { ArrowRight, ChevronDown, PackageCheck, ShieldCheck, Truck } from 'lucid
 import { PolicyLinks } from './PolicyLinks';
 import { policies } from './policies';
 
-export function PolicyPage({ policy, sections }: {
-  policy: typeof policies[keyof typeof policies];
+import type { Locale } from '@/lib/i18n/config';
+import type { PolicyKey } from './policies';
+
+type Props = { params: Promise<{ locale: string }> };
+
+export function createPolicyRoute(key: PolicyKey, content: Record<Locale, string[][]>) {
+  async function getContent({ params }: Props) {
+    const locale = (await params).locale === 'ar' ? 'ar' : 'en';
+    return { locale, policy: policies[locale][key], sections: content[locale] } as const;
+  }
+
+  return {
+    async generateMetadata(props: Props) {
+      const { locale, policy, sections } = await getContent(props);
+      return {
+        title: policy.title + (locale === 'ar' ? ' | البركة' : ' | El Baraka'),
+        description: sections[0][1],
+        alternates: { languages: { ar: policies.ar[key].href, en: policies.en[key].href } },
+      };
+    },
+    async Page(props: Props) {
+      const { locale, sections } = await getContent(props);
+      return <PolicyPage locale={locale} policyKey={key} sections={sections} />;
+    },
+  };
+}
+
+function PolicyPage({ locale, policyKey, sections }: {
+  locale: Locale;
+  policyKey: PolicyKey;
   sections: string[][];
 }) {
-  const Icon = policy === policies.return ? PackageCheck : policy === policies.shipping ? Truck : ShieldCheck;
+  const ar = locale === 'ar';
+  const other = ar ? 'en' : 'ar';
+  const policy = policies[locale][policyKey];
+  const Icon = { return: PackageCheck, shipping: Truck, privacy: ShieldCheck }[policyKey];
   return (
-    <div dir="rtl" lang="ar" className="min-h-screen bg-gradient-to-b from-teal-50 via-white to-slate-50 px-4 pb-10 text-slate-800">
+    <div dir={ar ? "rtl" : "ltr"} lang={locale} className="min-h-screen bg-gradient-to-b from-teal-50 via-white to-slate-50 px-4 pb-10 text-slate-800">
       <div className="mx-auto max-w-3xl">
         <header className="flex items-center justify-between py-5">
-          <Link href="/ar" className="flex items-center gap-2 text-sm font-semibold text-teal-800 hover:underline">
-            <ArrowRight size={18} /> الرئيسية
+          <Link href={"/" + locale} className="flex items-center gap-2 text-sm font-semibold text-teal-800 hover:underline">
+            <ArrowRight size={18} className="ltr:rotate-180" /> {ar ? 'الرئيسية' : 'Home'}
           </Link>
-          <Image src="/el-baraka-logo.jpg" alt="البركة" width={132} height={43} className="rounded-lg" />
+          <Image src="/el-baraka-logo.jpg" alt={ar ? 'البركة' : 'El Baraka'} width={132} height={43} className="rounded-lg" />
+          <Link href={policies[other][policyKey].href} lang={other} hrefLang={other}
+            className="rounded-full border border-teal-200 bg-white px-3 py-2 text-sm font-bold text-teal-800 hover:bg-teal-100">
+            {ar ? 'English' : 'العربية'}
+          </Link>
         </header>
         <main>
           <div className="py-7 text-center sm:py-10">
@@ -38,15 +73,15 @@ export function PolicyPage({ policy, sections }: {
                   {paragraphs.map(line => line.startsWith('• ') ? (
                     <p key={line} className="flex items-baseline gap-3"><span className="size-2 shrink-0 rounded-full bg-teal-500" />{line.slice(2)}</p>
                   ) : <p key={line}>{line}</p>)}
-                  {['تواصل معنا', 'دعم الطلبات'].includes(heading) && (
-                    <p className="rounded-xl bg-teal-50 px-4 py-2 text-teal-900">بيانات التواصل مع خدمة عملاء البركة هتتوفر قريبًا.</p>
+                  {(policyKey === 'shipping' ? index === 2 : index === sections.length - 1) && (
+                    <p className="rounded-xl bg-teal-50 px-4 py-2 text-teal-900">{ar ? 'بيانات التواصل مع خدمة عملاء البركة هتتوفر قريبًا.' : 'El Baraka customer service contact details will be available soon.'}</p>
                   )}
                 </div>
               </details>
             ))}
           </div>
         </main>
-        <PolicyLinks current={policy.href} />
+        <PolicyLinks locale={locale} current={policy.href} />
       </div>
     </div>
   );

@@ -1,13 +1,7 @@
-import { PolicyPage } from '@/components/policies/PolicyPage';
-import { policies } from '@/components/policies/policies';
-import sections from '@/components/policies/shipping.json';
+import { createPolicyRoute } from '@/components/policies/PolicyPage';
+import ar from '@/components/policies/shipping.json';
+import en from '@/components/policies/shipping.en.json';
 
-const policy = policies.shipping;
-export const metadata = {
-  title: policy.title + ' | البركة',
-  description: sections[0][1],
-};
-
-export default function Page() {
-  return <PolicyPage policy={policy} sections={sections} />;
-}
+const route = createPolicyRoute('shipping', { ar, en });
+export const generateMetadata = route.generateMetadata;
+export default route.Page;

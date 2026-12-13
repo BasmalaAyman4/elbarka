@@ -11,7 +11,7 @@ export function StoreShell({ locale, header, children }: {
   children: React.ReactNode;
 }) {
   const pathname = usePathname().replace(/\/$/, '');
-  if (Object.values(policies).some(({ href }) => pathname === href.replace('/ar/', '/' + locale + '/'))) {
+  if (Object.values(policies[locale === 'ar' ? 'ar' : 'en']).some(({ href }) => pathname === href)) {
     return children;
   }
 
@@ -22,7 +22,7 @@ export function StoreShell({ locale, header, children }: {
         {header}
         <main>{children}</main>
         <div className="pb-[calc(4rem+env(safe-area-inset-bottom))]">
-          <PolicyLinks />
+          <PolicyLinks locale={locale} />
         </div>
       </div>
     </>

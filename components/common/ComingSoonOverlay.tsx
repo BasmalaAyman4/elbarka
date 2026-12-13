@@ -143,7 +143,7 @@ export function ComingSoonOverlay({ locale }: ComingSoonOverlayProps) {
             ? 'البركة بيجهّز لك كل اللي تحتاجيه من منظفات، ومستحضرات تجميل، ومنتجات عناية شخصية في مكان واحد. استنّينا قريباً وخلي العناية بيكي وببيتك أسهل!'
             : 'El Baraka is bringing household cleaners, cosmetics, and personal care essentials together in one place. Coming soon, to make caring for yourself and your home easier.'}
         </p>
-        <PolicyLinks dark />
+        <PolicyLinks locale={locale} dark />
       </div>
     </div>
   );

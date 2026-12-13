@@ -116,7 +116,7 @@ async function BannerSection({ locale }: { locale: string }) {
     timeout: 15000,
   });
 
-  if (!result.success || !result.data?.data || result.data.data.length === 0) {
+  if (!result.success || !Array.isArray(result.data?.data) || result.data.data.length === 0) {
     return null;
   }
 
@@ -131,7 +131,7 @@ async function CategoriesSection({ locale }: { locale: string }) {
     timeout: 15000,
   });
 
-  if (!result.success || !result.data?.data) {
+  if (!result.success || !Array.isArray(result.data?.data) || !result.data.data.length) {
     return null;
   }
 
@@ -146,8 +146,14 @@ async function RecentlyArrived({ locale }: { locale: string }) {
     timeout: 15000,
   });
 
-  if (!result.success || !result.data?.data) {
-    return { products: [], error: result.error };
+  if (!result.success || !Array.isArray(result.data?.data)) {
+    return (
+      <p role="status" className="text-center text-slate-600">
+        {locale === 'ar'
+          ? 'تعذّر تحميل أحدث المنتجات. حاولي مرة تانية بعد شوية.'
+          : 'We couldn’t load the latest products. Please try again later.'}
+      </p>
+    );
   }
 
   return <ProductsGrid
@@ -170,7 +176,7 @@ async function BestSellingData({ locale }: { locale: string }) {
     timeout: 15000,
   });
 
-  if (!result.success || !result.data?.data) {
+  if (!result.success || !Array.isArray(result.data?.data) || !result.data.data.length) {
     return null;
   }
 

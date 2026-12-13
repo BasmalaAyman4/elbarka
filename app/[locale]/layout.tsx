@@ -42,7 +42,7 @@ interface LayoutProps {
 export default async function RootLayout({ children, params }: LayoutProps) {
 
   const { locale } = await params;
-const dictionary = await getDictionary(locale);
+  const dictionary = await getDictionary(locale);
   // Determine which font class to use based on locale
   const fontClass = locale === 'ar' ? noto.variable : nunito.variable;
 
