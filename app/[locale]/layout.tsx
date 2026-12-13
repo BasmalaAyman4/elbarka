@@ -9,7 +9,7 @@ import { i18n, type Locale } from '@/lib/i18n/config';
 import { Toaster } from 'sonner';
 import { CartProvider } from '@/contexts/CartContext';
 import { FavoritesProvider } from '@/contexts/FavoritesContext';
-import { ComingSoonOverlay } from '@/components/common/ComingSoonOverlay';
+import { StoreShell } from '@/components/common/StoreShell';
 
 const nunito = Nunito({
   weight: ['200', '400', '700'],
@@ -52,13 +52,9 @@ const dictionary = await getDictionary(locale);
         <SessionProvider>
                     <CartProvider locale={locale}>
             <FavoritesProvider locale={locale}>
-                  <ComingSoonOverlay locale={locale} />
-                  <div id="site-content" className="filter blur-md pointer-events-none select-none transition-all duration-300">
-                    <Header locale={locale} dictionary={dictionary} />
-                    <main className='pb-[calc(4rem+env(safe-area-inset-bottom))]'>
-                      {children}
-                    </main>
-                  </div>
+              <StoreShell locale={locale} header={<Header locale={locale} dictionary={dictionary} />}>
+                {children}
+              </StoreShell>
           <Toaster 
           position={locale === 'ar' ? 'top-left' : 'top-right'}
           dir={locale === 'ar' ? 'rtl' : 'ltr'}

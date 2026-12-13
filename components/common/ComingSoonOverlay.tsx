@@ -1,5 +1,6 @@
 'use client';
 
+import { PolicyLinks } from '@/components/policies/PolicyLinks';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Sparkles, Clock, Bell, Eye, EyeOff, ShoppingBag, CheckCircle2 } from 'lucide-react';
@@ -142,10 +143,7 @@ export function ComingSoonOverlay({ locale }: ComingSoonOverlayProps) {
             ? 'البركة بيجهّز لك كل اللي تحتاجيه من منظفات، ومستحضرات تجميل، ومنتجات عناية شخصية في مكان واحد. استنّينا قريباً وخلي العناية بيكي وببيتك أسهل!'
             : 'El Baraka is bringing household cleaners, cosmetics, and personal care essentials together in one place. Coming soon, to make caring for yourself and your home easier.'}
         </p>
-
-       
-
-       
+        <PolicyLinks dark />
       </div>
     </div>
   );
